@@ -17,7 +17,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -131,6 +134,29 @@ class TaskServiceTest {
     }
 
     @Nested
+    @DisplayName("vencidas")
+    class Vencidas {
+
+        @Test
+        void vencidas_devuelveSoloLasVencidasEnOrdenDeFecha() {
+            LocalDate hoy = LocalDate.now();
+            Task vencidaPrimero = tarea(1L, "Más antigua", TaskStatus.IN_PROGRESS, hoy.minusDays(3));
+            Task vencidaDespues = tarea(2L, "Más reciente", TaskStatus.TODO, hoy.minusDays(1));
+            Task terminada = tarea(3L, "Terminada", TaskStatus.DONE, hoy.minusDays(5));
+            Task sinFecha = tarea(4L, "Sin fecha", TaskStatus.TODO, null);
+            Task futura = tarea(5L, "Futura", TaskStatus.TODO, hoy.plusDays(1));
+            when(repository.findAll()).thenReturn(
+                    List.of(vencidaDespues, terminada, sinFecha, futura, vencidaPrimero));
+
+            List<Task> resultado = service.vencidas();
+
+            assertEquals(List.of(1L, 2L), resultado.stream()
+                    .map(Task::getId)
+                    .collect(Collectors.toList()));
+        }
+    }
+
+    @Nested
     @DisplayName("eliminar")
     class Eliminar {
 
@@ -159,6 +185,14 @@ class TaskServiceTest {
     private Task tarea(Long id, String title, Long assigneeId) {
         try {
             return new Task(id, title, "desc", TaskStatus.TODO, Priority.MED, PROYECTO, assigneeId, null);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
+        }
+    }
+
+    private Task tarea(Long id, String title, TaskStatus status, LocalDate dueDate) {
+        try {
+            return new Task(id, title, "desc", status, Priority.MED, PROYECTO, 5L, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
