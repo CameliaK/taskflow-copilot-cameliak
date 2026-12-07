@@ -1,0 +1,12 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ ● listar_tareas_vencidas  [{"id":7,"title":"Corregir bug de fechas","description":"Zona horaria en
+
+- **ID:** 7 — **Título:** Corregir bug de fechas — **Fecha límite:** 2026-12-06
+
+
+
+Changes    +0 -0
+AI Credits 0.25 (7s)
+Tokens     ↑ 35.1k (17.2k cached, 17.3k written) • ↓ 139 (81 reasoning)
+Resume     copilot --resume=6c5a8ed8-70a1-4c1f-a9c4-7c72801a847a

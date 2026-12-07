@@ -1,0 +1,17 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ ● listar_tareas_vencidas  [{"id":7,"title":"Corregir bug de fechas","description":"Zona horaria en
+
+ ● listar_proyectos … [{"id":1,"name":"Plataforma TaskFlow","description":"El backend REST de Tas...
+
+ ● Create or update issue/pull request  {"issue":{"id":"6855279578","url":"https://github.com/Cameli
+
+Creé **1 issue**: [#4 — Tarea vencida #7: Corregir bug de fechas](https://github.com/CameliaK/taskflow-copilot-cameliak/issues/4).
+
+Session exported to: C:\Users\kirbi\taskflow-copilot-cameliak\evidencia\dia3\integrador.md
+
+
+Changes    +0 -0
+AI Credits 0.39 (18s)
+Tokens     ↑ 88.9k (65.3k cached, 22.1k written) • ↓ 570 (375 reasoning)
+Resume     copilot --resume=d7512879-fa7b-4d0b-a9ef-5a4d27ff97d6

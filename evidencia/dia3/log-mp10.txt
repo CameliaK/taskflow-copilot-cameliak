@@ -1,0 +1,20 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ ✗ listar_tareas_vencidas  MCP server 'taskflow': No pude conectar con TaskFlow en http://localhost:
+   MCP server 'taskflow': No pude conectar con TaskFlow en http://localhost:8080. ¿Está arrancada la
+    API? En la carpeta del repo: mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
+   Detalle técnico: java.nio.channels.ClosedChannelException
+
+ ✗ listar_tareas_vencidas  MCP server 'taskflow': No pude conectar con TaskFlow en http://localhost:
+   MCP server 'taskflow': No pude conectar con TaskFlow en http://localhost:8080. ¿Está arrancada la
+    API? En la carpeta del repo: mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
+   Detalle técnico: java.nio.channels.ClosedChannelException
+
+No pude listar las tareas: el servidor MCP no logra conectarse a TaskFlow en `http://localhost:8080` (conexión cerrada). La API debe estar iniciada para consultar las tareas vencidas.
+
+
+
+Changes    +0 -0
+AI Credits 0.15 (9s)
+Tokens     ↑ 52.3k (44.8k cached, 7.3k written) • ↓ 184 (89 reasoning)
+Resume     copilot --resume=31fd1344-7ea1-4fe5-9cad-b901d220dbbb

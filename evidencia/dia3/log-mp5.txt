@@ -1,0 +1,33 @@
+ ! MCP servers: 1 still pending (playwright). Open /mcp for details.
+
+ ● Navigate to a URL (MCP: playwright) · http://localhost:8080 · url: "http… ### Ran Playwright code
+
+ ● Fill form (MCP: playwright) · fields: [2 items] ### Ran Playwright code
+
+ ● Click (MCP: playwright) · target: "[data-testid="btn-login"]" ### Ran Playwright code
+
+ ● Wait for (MCP: playwright) · text: "Plataforma TaskFlow", time: 20 ### Result
+
+ ● Navigate to a URL (MCP: playwright) · http://localhost:8080/project.html… ### Ran Playwright code
+
+ ● Click (MCP: playwright) · target: "[data-testid="btn-new-task"]" ### Ran Playwright code
+
+ ● Fill form (MCP: playwright) · fields: [1 item] ### Ran Playwright code
+
+ ● Select option (MCP: playwright) · target: "[data-testid="select-task-pri… ### Ran Playwright code
+
+ ● Click (MCP: playwright) · target: "[data-testid="btn-save-task"]" ### Ran Playwright code
+
+ ● Wait for (MCP: playwright) · text: "Revisar accesibilidad del login", time: 20 ### Result
+
+ ● Close browser (MCP: playwright) ### Result
+
+Se inició sesión, se creó la tarea **«Revisar accesibilidad del login»** con prioridad **HIGH** y se cerró el navegador.
+
+Session exported to: C:\Users\kirbi\taskflow-copilot-cameliak\evidencia\dia3\playwright.md
+
+
+Changes    +0 -0
+AI Credits 0.49 (22s)
+Tokens     ↑ 228.5k (208.6k cached, 19.0k written) • ↓ 624 (204 reasoning)
+Resume     copilot --resume=f0248704-5392-4d04-8780-29386459f298

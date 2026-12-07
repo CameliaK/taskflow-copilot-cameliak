@@ -1,0 +1,14 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ ● listar_proyectos … [{"id":1,"name":"Plataforma TaskFlow","description":"El backend REST de Tas...
+
+ ● crear_tarea (MCP:… {"id":11,"title":"Probar el servidor MCP propio","description":"","status":...
+
+Tarea creada en **App Móvil** con prioridad **MED** y fecha límite **2027-01-29**. ID: **11**.
+
+
+
+Changes    +0 -0
+AI Credits 0.15 (10s)
+Tokens     ↑ 53.2k (45.3k cached, 7.4k written) • ↓ 197 (89 reasoning)
+Resume     copilot --resume=5741b085-540b-4386-bd00-a903eab6333e

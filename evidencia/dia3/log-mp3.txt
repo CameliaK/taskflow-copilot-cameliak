@@ -1,0 +1,39 @@
+ ✗ Get file or directory contents  MCP server 'github-mcp-server': Failed to get file contents. The
+   MCP server 'github-mcp-server': Failed to get file contents. The path does not point to a file or
+    directory, or the file does not exist in the repository.
+
+ MD Read issues\summary.md 65 lines read
+
+ ● Create or update issue/pull request  {"issue":{"id":"6855111475","url":"https://github.com/Cameli
+
+Issue creado: **#2 — GET /projects/{id}/summary**  
+https://github.com/CameliaK/taskflow-copilot-cameliak/issues/2
+
+
+
+Changes    +0 -0
+AI Credits 0.46 (21s)
+Tokens     ↑ 89.7k (65.4k cached, 22.7k written) • ↓ 1.9k (689 reasoning)
+Resume     copilot --resume=6bda3974-7414-4fb6-bc27-3009c10261b7
+ ! MCP servers: 1 still pending (playwright). Open /mcp for details.
+
+ ● Get my user profile  {"avatar_url":"https://avatars.githubusercontent.com/u/133041902?v=4","deta.
+
+ ✗ Get file or directory contents  MCP server 'github-mcp-server': Failed to get file contents. The
+   MCP server 'github-mcp-server': Failed to get file contents. The path does not point to a file or
+    directory, or the file does not exist in the repository.
+
+ ● Search issues (MC… {"incomplete_results":false,"items":[{"html_url":"https://github.com/Cameli...
+
+ MD Read issues\summary.md 65 lines read
+
+ ● Get issue details  {"issue":{"assignees":[],"author_association":"OWNER","body":"## Qué se pid...
+
+No creé otro issue: ya existe el **#2** con el mismo título y el contenido de `issues/summary.md`; está cerrado como “Not planned”. URL: https://github.com/CameliaK/taskflow-copilot-cameliak/issues/2
+
+
+
+Changes    +0 -0
+AI Credits 0.4 (27s)
+Tokens     ↑ 119.9k (101.8k cached, 14.3k written) • ↓ 1.6k (1.3k reasoning)
+Resume     copilot --resume=2a009aff-8684-4d27-a34d-8ec2b271ab14
