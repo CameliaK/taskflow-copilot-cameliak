@@ -157,6 +157,36 @@ class TaskServiceTest {
     }
 
     @Nested
+    @DisplayName("sinResponsable")
+    class SinResponsable {
+
+        @Test
+        void sinResponsable_filtraYOrdenaPorFechaConNulosAlFinal() {
+            LocalDate hoy = LocalDate.now();
+            Task sinResponsableEnDiezDias = tarea(1L, "En diez días", TaskStatus.TODO, null, hoy.plusDays(10));
+            Task conResponsable = tarea(2L, "Asignada", TaskStatus.IN_PROGRESS, 5L, hoy.plusDays(1));
+            Task sinResponsableSinFecha = tarea(3L, "Sin fecha", TaskStatus.TODO, null, null);
+            Task sinResponsableEnDosDias = tarea(4L, "En dos días", TaskStatus.TODO, null, hoy.plusDays(2));
+            when(repository.findAll()).thenReturn(List.of(
+                    sinResponsableEnDiezDias, conResponsable, sinResponsableSinFecha, sinResponsableEnDosDias));
+
+            List<Task> resultado = service.sinResponsable();
+
+            assertEquals(List.of(4L, 1L, 3L), resultado.stream()
+                    .map(Task::getId)
+                    .toList());
+        }
+
+        @Test
+        void sinResponsable_sinTareasSinResponsable_devuelveListaVacia() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tarea(1L, "Asignada", TaskStatus.TODO, 5L, LocalDate.now().plusDays(1))));
+
+            assertEquals(List.of(), service.sinResponsable());
+        }
+    }
+
+    @Nested
     @DisplayName("eliminar")
     class Eliminar {
 
@@ -193,6 +223,14 @@ class TaskServiceTest {
     private Task tarea(Long id, String title, TaskStatus status, LocalDate dueDate) {
         try {
             return new Task(id, title, "desc", status, Priority.MED, PROYECTO, 5L, dueDate);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
+        }
+    }
+
+    private Task tarea(Long id, String title, TaskStatus status, Long assigneeId, LocalDate dueDate) {
+        try {
+            return new Task(id, title, "desc", status, Priority.MED, PROYECTO, assigneeId, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
