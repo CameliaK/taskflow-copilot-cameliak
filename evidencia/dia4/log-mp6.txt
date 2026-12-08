@@ -1,0 +1,22 @@
+ ● skill(verificar-taskflow)
+
+ $ Shell Ejecutar verificación end-to-end TaskFlow 15 lines…                                     16s
+   pwsh -NoProfile -File .github/skills/verificar-taskflow/verificar.ps1
+
+[OK]    GET /tasks/overdue devuelve solo la tarea 7
+[OK]    GET /tasks/unassigned devuelve las tareas 4 y 6
+[OK]    GET /projects/1/summary
+[OK]    GET /projects/2/summary
+[OK]    GET /projects/3/summary
+[OK]    GET /projects/99/summary responde 404
+[OK]    GET /projects/1/summary sin token responde 401
+[OK]    App apagada: el puerto 8080 ya no responde
+RESULTADO: 8/8 OK
+
+Session exported to: C:\Users\kirbi\taskflow-copilot-cameliak\evidencia\dia4\verificar-sesion.md
+
+
+Changes    +0 -0
+AI Credits 0.15 (21s)
+Tokens     ↑ 53.8k (46.0k cached, 7.7k written) • ↓ 232 (19 reasoning)
+Resume     copilot --resume=b25fab94-9f72-4b8f-a54e-a9e60f988c9b

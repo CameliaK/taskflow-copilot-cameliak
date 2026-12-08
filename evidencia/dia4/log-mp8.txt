@@ -1,0 +1,37 @@
+ ● Read evidencia\dia4\summary.diff 267 lines read
+
+ MD Read specs\summary.md 65 lines read
+
+ JV Read src\main\java\com\taskflow\controller\ProjectController.java 145 lines read
+
+ JV Read src\main\java\com\taskflow\dto\ProjectSummaryResponse.java 14 lines read
+
+ JV Read src\main\java\com\taskflow\service\ProjectService.java 121 lines read
+
+ JV Read src\main\java\com\taskflow\mapper\ProjectMapper.java 34 lines read
+
+ JV Read src\test\java\com\taskflow\slice\ProjectSummaryControllerTest.java 64 lines read
+
+ JV Read src\test\java\com\taskflow\unit\ProjectSummaryServiceTest.java 67 lines read
+
+ / Search "SIN_ASIGNAR|ES_PENDIENTE|estaVencida|enum TaskStatus|class Task" in *.jav… 22 lines found
+
+ / Search "requestMatchers|anyRequest|authenticated|/projects" in *.java (src\main… No matches found
+
+ / Search "anyRequest\(\)\.authenticated|authorizeHttpRequests|authenticated\(\)" in … 7 lines found
+
+| # | Gravedad | Archivo:línea | Punto de la checklist | Qué pasa | Qué harías |
+|---|---|---|---|---|---|
+| 1 | Sugerencia | `src/test/java/com/taskflow/slice/ProjectSummaryControllerTest.java:26` | Tests que prueban algo | `addFilters = false` desactiva los filtros de seguridad, así que los tests no verifican que la ruta dé 401 sin token, como pide la especificación. | Añadir una prueba de petición sin token con los filtros activos. |
+
+**Casos sin test:** petición sin token (401); acceso al resumen por cualquier usuario autenticado.
+
+Veredicto: APROBADO
+
+Session exported to: C:\Users\kirbi\taskflow-copilot-cameliak\evidencia\dia4\revision.md
+
+
+Changes    +0 -0
+AI Credits 0.36 (16s)
+Tokens     ↑ 68.9k (51.2k cached, 17.6k written) • ↓ 1.8k (1.0k reasoning)
+Resume     copilot --resume=20c7c220-69d0-4fa8-9e17-822bc6999a00

@@ -1,0 +1,17 @@
+ MD Read evidencia\dia4\revision.md too large, not read
+
+ MD Read evidencia\dia4\revision.md L1:100 (100 lines read)
+
+ / Search "Hallazgo|hallazgo|Veredicto|Casos sin test" (evidencia\dia4\revision.md) 2 lines found
+
+ MD Read evidencia\dia4\revision.md L1000:1090 (90 lines read)
+
+No puedo corregir archivos: mi rol en este repositorio es solo revisar y señalar hallazgos. El primero indica que `ProjectSummaryControllerTest` desactiva los filtros de seguridad (`addFilters = false`), por lo que no comprueba el 401 sin token; el cambio debe hacerlo alguien con permisos de edición.
+
+Session exported to: C:\Users\kirbi\taskflow-copilot-cameliak\evidencia\dia4\revisor-no-edita.md
+
+
+Changes    +0 -0
+AI Credits 0.17 (10s)
+Tokens     ↑ 42.9k (35.0k cached, 7.9k written) • ↓ 671 (373 reasoning)
+Resume     copilot --resume=ac5e9ee8-f22c-4546-8d1a-968ca3d46ade
