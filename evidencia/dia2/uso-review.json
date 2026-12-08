@@ -1,0 +1,141 @@
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 911415500,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 5538
+    },
+    "cache_read": {
+      "tokenCount": 403123
+    },
+    "cache_write": {
+      "tokenCount": 26253
+    },
+    "output": {
+      "tokenCount": 2495
+    }
+  },
+  "totalApiDurationMs": 35754,
+  "sessionStartTime": "2026-12-08T16:51:56.405Z",
+  "codeChanges": {
+    "linesAdded": 1,
+    "linesRemoved": 1,
+    "filesModifiedCount": 1,
+    "filesModified": [
+      "C:\\Users\\kirbi\\taskflow-copilot-cameliak\\specs\\overdue.md"
+    ]
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 13,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 434914,
+        "outputTokens": 2495,
+        "cacheReadTokens": 403123,
+        "cacheWriteTokens": 26253,
+        "reasoningTokens": 1272
+      },
+      "cacheExpiresAt": "2026-12-08T17:23:03.251Z",
+      "totalNanoAiu": 911415500,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 5538
+        },
+        "cache_read": {
+          "tokenCount": 403123
+        },
+        "cache_write": {
+          "tokenCount": 26253
+        },
+        "output": {
+          "tokenCount": 2495
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 35754,
+      "totalNanoAiu": 911415500,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 13,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 434914,
+            "outputTokens": 2495,
+            "cacheReadTokens": 403123,
+            "cacheWriteTokens": 26253,
+            "reasoningTokens": 1272
+          },
+          "totalNanoAiu": 911415500,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 5538
+            },
+            "cache_read": {
+              "tokenCount": 403123
+            },
+            "cache_write": {
+              "tokenCount": 26253
+            },
+            "output": {
+              "tokenCount": 2495
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 13,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 434914,
+          "outputTokens": 2495,
+          "cacheReadTokens": 403123,
+          "cacheWriteTokens": 26253,
+          "reasoningTokens": 1272
+        },
+        "totalNanoAiu": 911415500,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 5538
+          },
+          "cache_read": {
+            "tokenCount": 403123
+          },
+          "cache_write": {
+            "tokenCount": 26253
+          },
+          "output": {
+            "tokenCount": 2495
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 41942,
+  "lastCallOutputTokens": 150
+}

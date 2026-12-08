@@ -1,0 +1,11 @@
+Ya copié. Haz el paso 6 así:
+Get-Clipboard | Set-Content evidencia\dia2\usage.txt
+Add-Content evidencia\dia2\usage.txt '--- al empezar el dia (MP-2) ---'
+Add-Content evidencia\dia2\usage.txt 'sin registro: la lectura de MP-2 no se guardó'
+Add-Content evidencia\dia2\usage.txt '--- consumo medido de esta corrida (suma de --usage-output-file) ---'
+Luego agrega una línea por cada JSON de consumo del martes que exista (por ejemplo evidencia\dia2\uso-review.json y cualquier otro del día 2), con su nombre y totalNanoAiu/1e9 en AI Credits, y al final una línea "Total medido: X AI Credits · modelo: gpt-6-luna". Solo números reales de esos archivos; si no hay JSON de algún paso, no lo inventes. Muéstrame el archivo y sigue con el paso 7.
+--- al empezar el dia (MP-2) ---
+sin registro: la lectura de MP-2 no se guardó
+--- consumo medido de esta corrida (suma de --usage-output-file) ---
+uso-review.json: 0.91 AI Credits
+Total medido: 0.91 AI Credits · modelo: gpt-6-luna

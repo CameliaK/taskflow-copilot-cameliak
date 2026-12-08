@@ -1,0 +1,57 @@
+Voy a leer la especificación y el estado actual del árbol para implementar solo lo solicitado.
+
+ MD Read specs\unassigned.md 50 lines read
+
+ $ Shell Revisar cambios locales 1 line…
+   git status --short
+
+ JV Read src\test\java\com\taskflow\service\TaskServiceTest.java Path does not exist
+
+ JV Read src\test\java\com\taskflow\controller\TaskControllerTest.java Path does not exist
+
+ JV Read src\main\java\com\taskflow\controller\TaskController.java 146 lines read
+
+ JV Read src\main\java\com\taskflow\service\TaskService.java 133 lines read
+
+ / Search "**/ReportService.java" 1 file found
+
+ / Search "**/TaskControllerTest.java" 1 file found
+
+ / Search "**/TaskServiceTest.java" 1 file found
+
+ / Search "**/TaskOrders.java" 1 file found
+
+ JV Read src\test\java\com\taskflow\unit\TaskServiceTest.java 200 lines read
+
+ JV Read src\test\java\com\taskflow\slice\TaskControllerTest.java 213 lines read
+
+ JV Read src\main\java\com\taskflow\service\TaskOrders.java 52 lines read
+
+ JV Read src\main\java\com\taskflow\service\ReportService.java 129 lines read
+
+La regla ya está centralizada en `ReportService.SIN_ASIGNAR` y el orden en `TaskOrders.POR_FECHA`; añadiré el servicio y endpoint reutilizando ambos, más las pruebas indicadas, sin alterar seguridad ni otros archivos.
+
+ ● Edit  Edit src/main/java/com/taskflow/service/TaskService.java (+8)  Edit src/main/java/com/task…
+
+El endpoint y las pruebas solicitadas ya están incorporados. Ahora ejecuto la suite completa junto con la verificación de formato del diff.
+
+ $ Shell Comprobar espacios del diff No Content
+   git diff --check
+
+ $ Shell Ejecutar suite completa Maven output too large to show (28.6 KB)…                       22s
+   mvn -q test
+
+ $ Shell Confirmar alcance de cambios 10 lines…
+   git status --short; git diff --stat
+
+Implementé `GET /tasks/unassigned`: filtra con `ReportService.SIN_ASIGNAR`, ordena con `TaskOrders.POR_FECHA` y responde con `TaskResponse`. Añadí las pruebas unitarias y de slice indicadas, sin modificar la seguridad.
+
+`mvn -q test` pasó completo y `git diff --check` no reportó problemas.
+
+Session exported to: C:\Users\kirbi\taskflow-copilot-cameliak\evidencia\dia2\sesion-unassigned.md
+
+
+Changes    +74 -0
+AI Credits 0.61 (59s)
+Tokens     ↑ 200.9k (180.2k cached, 20.1k written) • ↓ 3.5k (1.1k reasoning)
+Resume     copilot --resume=14f824a5-5e4e-4833-b8e2-eec309536095

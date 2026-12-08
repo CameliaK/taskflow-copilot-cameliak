@@ -1,0 +1,70 @@
+Voy a revisar el estado del repositorio y ejecutar la suite para identificar los fallos concretos antes de tocar código.
+
+ $ Shell Revisar el estado del repositorio 3 lines…
+   git status --short --branch
+
+ ✗ Shell Ejecutar la suite de pruebas Failed with exit code 1  Output too large to read at once… 17s
+   mvn -q test
+   Output too large to read at once (30.7 KB). Saved to: C:\Users\kirbi\AppData\Local\Temp\179667308
+   2634-copilot-tool-output-29056-e306b7c2-5b03-4fe2-b381-37fd433ca750.txt
+   Consider using tools like rg (for searching), head/tail (for viewing start/end), view with 
+   view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+   
+   Preview (first 500 chars):
+   13:51:11.592 [main] INFO 
+   org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect 
+   default configuration classes for test class [com.taskflow.integration.AuthControllerTest]: 
+   AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated 
+   with @Configuration.
+   13:51:11.858 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper 
+   -- Found @SpringBootConfiguration com.taskflow.TaskflowApiApplication fo
+   Failed with exit code 1
+
+La suite falla y hay cambios previos sin confirmar en `Task.java` y `evidencia/dia2/`; los conservaré. Voy a aislar los errores de pruebas y entender ese cambio antes de corregir.
+
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   $p='C:\Users\kirbi\AppData\Local\Temp\1796673082634-copilot-tool-output-29056-e306b7c2-5b03-4fe2-
+   b381-37fd433ca750.txt'; Select-String -Path $p -Pattern 'FAILURE|Failures:|Errors:|<<<
+   FAILURE|<<< ERROR|BUILD FAILURE|Tests run:' -Context 2,5 | Select-Object -Last 120 |
+   ForEach-Object { $_.ToString() }
+   Approval check
+     └ ✗ Denied, no one to approve shell command (Select-String, Select-Object, +1 more)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   git diff -- src/main/java/com/taskflow/model/Task.java; Get-ChildItem -Force
+   Approval check
+     └ ✗ Denied, no one to approve shell command (Get-ChildItem)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+ JV Read src\main\java\com\taskflow\model\Task.java 264 lines read
+
+ / Search "target\surefire-reports\*" No matches found
+
+ / Search "AssertionError|Failures:|<failure|<error|Tests run:" in *.txt (target\sur… 16 lines found
+
+El único fallo es `TaskServiceTest$Vencidas`; la implementación de `Task.estaVencida()` parece comprobar la condición temporal al revés. Leeré la aserción exacta y el contexto del servicio antes de ajustarlo.
+
+ ● Read target\surefire-reports\com.taskflow.unit.TaskServiceTest$Vencidas.txt 17 lines read
+
+ / Search "estaVencida\(" in *.java (src\main\java) 4 lines found
+
+ / Search "estaVencida|vencid|Vencidas" in *.java (src\test\java) 21 lines found
+
+ ● Edit  Edit src/main/java/com/taskflow/model/Task.java (+1 -1)
+
+El filtro de vencimiento consideraba vencidas las fechas futuras. Cambié esa comparación para que una tarea solo sea vencida cuando su fecha ya pasó; ahora ejecuto de nuevo la suite completa.
+
+ $ Shell Verificar la suite completa de Maven output too large to show (28.6 KB)…                22s
+   mvn -q test
+
+Corregí `Task.estaVencida()` para que las fechas pasadas (y no las futuras) se consideren vencidas. La suite completa pasó con `mvn -q test`.
+
+
+
+Changes    +1 -1
+AI Credits 0.39 (1m 0s)
+Tokens     ↑ 147.1k (133.2k cached, 13.9k written) • ↓ 1.7k (604 reasoning)
+Resume     copilot --resume=4cc01a7f-13a9-4389-87a7-98ef25744c83
