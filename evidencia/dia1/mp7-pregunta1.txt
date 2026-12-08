@@ -1,0 +1,67 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   Get-ChildItem -Force | Select-Object Name,Mode; Get-ChildItem -Recurse -File
+   src\main\java,src\main\resources -ErrorAction SilentlyContinue | Select-Object -ExpandProperty
+   FullName
+   Approval check
+     └ ✗ Denied, no one to approve shell command (Get-ChildItem -Force | Select-Object
+       Na...Select-Object -ExpandProperty FullName)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+ / Search "src/main/java/**/*.java" 44 files found
+
+ / Search "*" 273 files found
+
+ / Search "src/main/resources/**/*" 17 files found
+
+ ✗ Read taskflow-mcp\pom.xml Path does not exist
+
+ MD Read README.md 212 lines read
+
+ ● Read pom.xml 259 lines read
+
+ JV Read src\main\java\com\taskflow\controller\TaskController.java 138 lines read
+
+ JV Read src\main\java\com\taskflow\model\Task.java 264 lines read
+
+ JV Read src\main\java\com\taskflow\controller\ProjectController.java 134 lines read
+
+ JV Read src\main\java\com\taskflow\config\SecurityConfig.java 174 lines read
+
+ / Search "taskflow-mcp/src/main/java/**/*.java" No matches found
+
+ YM Read src\main\resources\application.yml 49 lines read
+
+ YM Read src\main\resources\application-docker.yml 24 lines read
+
+ YM Read docker-compose.yml 55 lines read
+
+ JV Read src\main\java\com\taskflow\repository\TaskRepository.java 42 lines read
+
+ JV Read src\main\java\com\taskflow\service\TaskService.java 125 lines read
+
+ JV Read src\main\java\com\taskflow\controller\AuthController.java 74 lines read
+
+ JV Read src\main\java\com\taskflow\service\ProjectService.java 102 lines read
+
+ HT Read src\main\resources\static\index.html 38 lines read
+
+- **TaskFlow** organiza proyectos y tareas: cada tarea tiene estado, prioridad, responsable y fecha límite; permite consultar, filtrar, actualizar y borrar proyectos y tareas.
+- Es principalmente una **API REST**. Incluye una interfaz web estática sencilla para iniciar sesión y gestionar proyectos y tareas.
+- Está hecha con **Java 21**, **Spring Boot 3.5.3** y **Maven**. Usa Spring MVC para HTTP, Bean Validation para validar entradas y Spring Data JPA/Hibernate para persistencia.
+- Puede usar **H2** en desarrollo y **PostgreSQL** con Docker Compose. La configuración está separada por perfiles; la API se sirve en el puerto 8080.
+- La autenticación usa **JWT**: el registro e inicio de sesión son públicos; el resto de rutas requiere token. Las contraseñas se protegen con BCrypt y el dueño del proyecto o un administrador puede borrarlo.
+- La documentación interactiva de la API se ofrece con **OpenAPI/Swagger**. Los errores se traducen a respuestas HTTP uniformes.
+- El código Java está bajo `src/main/java/com/taskflow`: `controller` recibe peticiones, `service` coordina la lógica, `repository` accede a datos, `model` contiene entidades y reglas, y `dto`/`mapper` forman las respuestas y entradas HTTP. `security`, `config`, `exception` y `advice` cubren seguridad, configuración y manejo de errores.
+- La UI y la configuración están en `src/main/resources`; las pruebas se organizan en `src/test/java` por tipo. `Dockerfile` y `docker-compose.yml` permiten levantar la API junto con PostgreSQL.
+
+**Archivos leídos:** `README.md`, `pom.xml`, `docker-compose.yml`, `src/main/resources/application.yml`, `src/main/resources/application-docker.yml`, `src/main/resources/static/index.html`, `src/main/java/com/taskflow/controller/TaskController.java`, `src/main/java/com/taskflow/controller/ProjectController.java`, `src/main/java/com/taskflow/controller/AuthController.java`, `src/main/java/com/taskflow/service/TaskService.java`, `src/main/java/com/taskflow/service/ProjectService.java`, `src/main/java/com/taskflow/repository/TaskRepository.java`, `src/main/java/com/taskflow/model/Task.java`, `src/main/java/com/taskflow/config/SecurityConfig.java`.
+
+
+
+Changes    +0 -0
+AI Credits 0.74 (25s)
+Tokens     ↑ 132.5k (90.7k cached, 41.8k written) • ↓ 2.5k (1.2k reasoning)
+Resume     copilot --resume=c4c1821c-6234-4f16-b59b-18251ddb64f4

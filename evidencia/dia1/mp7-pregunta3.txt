@@ -1,0 +1,20 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ / Search "vencid|Vencid" in *.java (src) 9 lines found
+
+ / Search "vencidas|Vencidas|estaVencida|overdue" in *.java (src\main\java\com\tas… No matches found
+
+ / Search "src\main\java\com\taskflow\controller\*.java" 4 files found
+
+ JV Read src\main\java\com\taskflow\controller\TaskController.java 138 lines read
+
+ / Search "vencidas|vencida|overdue|expired" in *.{md,java} (README.md, src) 13 lines found
+
+No hay un endpoint dedicado para devolver solo las tareas vencidas. `GET /tasks`, atendido por `TaskController.getTasks(...)`, permite filtrar por estado o prioridad, pero no por vencimiento; las tareas vencidas solo se ordenan primero en el listado.
+
+
+
+Changes    +0 -0
+AI Credits 0.24 (12s)
+Tokens     ↑ 107.5k (97.9k cached, 9.5k written) • ↓ 498 (170 reasoning)
+Resume     copilot --resume=72c58f77-c1d4-4bea-b40f-790f28d1abcc

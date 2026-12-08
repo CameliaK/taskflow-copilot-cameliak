@@ -1,0 +1,18 @@
+ ! MCP servers: 2 still pending (taskflow, playwright). Open /mcp for details.
+
+ / Search "estaVencida" 8 lines found
+
+ JV Read src\main\java\com\taskflow\model\Task.java L146:161 (15 lines read)
+
+ JV Read src\main\java\com\taskflow\service\TaskOrders.java L35:52 (18 lines read)
+
+La regla está en `com.taskflow.model.Task`, método `estaVencida()`, en `Task.java:152`. Devuelve `true` si la tarea tiene fecha límite, esa fecha ya pasó y su estado no es `DONE`.
+
+El método también se usa en `com.taskflow.service.TaskOrders`, en `TaskOrders.java:48`, para ordenar las tareas vencidas antes que las demás. Dentro de `Task.java` se vuelve a usar en `toString()` (`Task.java:261`).
+
+
+
+Changes    +0 -0
+AI Credits 0.17 (11s)
+Tokens     ↑ 52.1k (44.3k cached, 7.8k written) • ↓ 488 (197 reasoning)
+Resume     copilot --resume=94772816-a14f-40f3-8726-c96ca8fe5a91
