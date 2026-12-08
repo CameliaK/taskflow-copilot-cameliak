@@ -1,8 +1,8 @@
 Repositorio: C:\Users\kirbi\taskflow-copilot-cameliak
 URL de la app: http://127.0.0.1:8080
 Empaquetando con Maven (mvn -q package -DskipTests), tarda unos segundos...
-App arrancando (PID 28412). Esperando a que /info responda...
-App lista en 6 s.
+App arrancando (PID 5404). Esperando a que /info responda...
+App lista en 8 s.
 [OK]    GET /tasks/overdue devuelve solo la tarea 7
 [OK]    GET /tasks/unassigned devuelve las tareas 4 y 6
 [OK]    GET /projects/1/summary
@@ -16,6 +16,6 @@ App lista en 6 s.
 [OK]    GET /tasks/search?q=(espacios) responde 400 con el mensaje de la spec
 [OK]    GET /tasks/search sin q responde 400 con el mensaje de la spec
 [OK]    GET /tasks/search sin token responde 401
-App detenida (PID 28412).
+App detenida (PID 5404).
 [OK]    App apagada: el puerto 8080 ya no responde
 RESULTADO: 14/14 OK
